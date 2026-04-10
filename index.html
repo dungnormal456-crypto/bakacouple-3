@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DUNG VA VY Love Gallery</title>
+    <style>
+        body {
+            background-color: #fff0f5; /* Soft Lavender Blush */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .header {
+            padding: 60px 20px 20px 20px;
+            position: relative;
+        }
+
+        .image-gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            gap: 20px;
+        }
+        
+        /* Styling your uploaded images */
+        .image-gallery img {
+            width: 300px;
+            height: 400px;
+            object-fit: cover;
+            border: 8px solid white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .image-gallery img:hover {
+            transform: scale(1.1) rotate(-3deg);
+            z-index: 10;
+        }
+        
+        /* The Spinning Cat Animation */
+        .animated-cat {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 50px; /* Using an emoji so it works without a file */
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: spin 6s linear infinite;
+        }
+        
+        /* Sparkle Style */
+        .sparkle {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            background-color: #ff69b4;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            pointer-events: none;
+            z-index: 999;
+            opacity: 0.7;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        h1 {
+            color: #ff69b4;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="animated-cat">🐱‍🌈</div>
+        <h1>💖 DUNG VA VY_CUTIECOUPLE 💖</h1>
+    </div>
+    
+    <div class="image-gallery" id="gallery">
+        <img src="images/IMG_1325.jpg" alt="Dung and Vy 1">
+        <img src="images/IMG_2139.jpg" alt="Dung and Vy 2">
+        <img src="images/IMG_2536.jpg" alt="Dung and Vy 3">
+        <img src="images/IMG_2675.jpg"Dung and Vy 4">
+    </div>
+    
+    <script>
+        const sparkles = [];
+        const sparkleCount = 20;
+        
+        // Create Sparkles
+        for (let i = 0; i < sparkleCount; i++) {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.top = `${Math.random() * window.innerHeight}px`;
+            sparkle.style.left = `${Math.random() * window.innerWidth}px`;
+            // Randomize sparkle colors slightly
+            const colors = ['#ff69b4', '#ffb6c1', '#ffd700', '#ffffff'];
+            sparkle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            
+            document.body.appendChild(sparkle);
+            sparkles.push(sparkle);
+        }
+        
+        // Animate Sparkles
+        function animateSparkles() {
+            sparkles.forEach(sparkle => {
+                let top = parseFloat(sparkle.style.top);
+                let left = parseFloat(sparkle.style.left);
+                
+                // Falling motion
+                top += Math.random() * 1.5 + 0.5;
+                left += (Math.random() - 0.5) * 1;
+
+                // Reset when falling off screen
+                if (top > window.innerHeight) {
+                    top = -20;
+                    left = Math.random() * window.innerWidth;
+                }
+
+                sparkle.style.top = `${top}px`;
+                sparkle.style.left = `${left}px`;
+            });
+            requestAnimationFrame(animateSparkles);
+        }
+        
+        animateSparkles();
+    </script>
+</body>
+</html>
